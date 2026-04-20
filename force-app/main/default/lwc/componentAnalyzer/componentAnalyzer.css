@@ -1,0 +1,424 @@
+/* Component Analyzer Styles */
+
+.container {
+    padding: 20px;
+    background-color: #f8f9fa;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #e5e5e5;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    position: relative;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Active state for stat cards */
+.stat-card.active {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    border-left-width: 6px;
+}
+
+.stat-card.active::after {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: inherit;
+}
+
+/* Light Pastel Mixed Colors */
+.stat-card.omniscript {
+    border-left-color: #a8d5e2; /* Light Blue */
+    background: linear-gradient(to right, #e8f4f8 0%, white 100%);
+}
+
+.stat-card.dataraptors {
+    border-left-color: #b4d7a8; /* Light Green */
+    background: linear-gradient(to right, #edf6ea 0%, white 100%);
+}
+
+.stat-card.integration {
+    border-left-color: #c5b4e3; /* Light Purple/Lavender */
+    background: linear-gradient(to right, #f0ecf8 0%, white 100%);
+}
+
+.stat-card.flexcards {
+    border-left-color: #f5b7a8; /* Light Coral/Peach */
+    background: linear-gradient(to right, #fdf0ed 0%, white 100%);
+}
+
+.stat-card.lwc {
+    border-left-color: #a8d8d0; /* Light Teal/Mint */
+    background: linear-gradient(to right, #e8f5f3 0%, white 100%);
+}
+
+.stat-card.flows {
+    border-left-color: #d4c5e3; /* Light Mauve */
+    background: linear-gradient(to right, #f3f0f8 0%, white 100%);
+}
+
+.stat-card.networks {
+    border-left-color: #a8d8e5; /* Light Cyan/Turquoise */
+    background: linear-gradient(to right, #e8f5f8 0%, white 100%);
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: #7f8c8d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.search-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.search-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.search-bar {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #d8dde6;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.search-bar:focus {
+    outline: none;
+    border-color: #a8d5e2;
+    box-shadow: 0 0 0 3px rgba(168, 213, 226, 0.15);
+}
+
+.items-per-page {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.per-page-label {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.items-per-page button {
+    padding: 8px 12px;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #2c3e50;
+    min-width: 40px;
+}
+
+.items-per-page button:hover {
+    background: #f8f9fa;
+    border-color: #a8d5e2;
+}
+
+.items-per-page button.active {
+    background: #a8d5e2;
+    color: white;
+    border-color: #a8d5e2;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #d8dde6;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #2c3e50;
+}
+
+.filter-btn:hover {
+    background: #f8f9fa;
+    border-color: #a8d5e2;
+}
+
+.filter-btn.active {
+    background: #a8d5e2;
+    color: white;
+    border-color: #a8d5e2;
+}
+
+.export-btn {
+    padding: 10px 20px;
+    background: #a8d5e2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.export-btn:hover {
+    background: #8fc0d1;
+}
+
+.components-section {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.component-list {
+    display: grid;
+    gap: 12px;
+}
+
+.component-item {
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+}
+
+.component-item:hover {
+    border-color: #a8d5e2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transform: translateX(4px);
+}
+
+.component-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 8px;
+}
+
+.component-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.component-type {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+/* Component Type Colors - Light Pastel Mixed */
+.type-omniscript { background: #a8d5e2; } /* Light Blue */
+.type-dataraptors { background: #b4d7a8; } /* Light Green */
+.type-integration { background: #c5b4e3; } /* Light Purple */
+.type-flexcards { background: #f5b7a8; } /* Light Coral */
+.type-lwc { background: #a8d8d0; } /* Light Teal */
+.type-flows { background: #d4c5e3; } /* Light Mauve */
+.type-networks { background: #a8d8e5; } /* Light Cyan */
+
+.component-description {
+    font-size: 13px;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+.component-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.component-details {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.details-section {
+    margin-bottom: 16px;
+}
+
+.details-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 8px;
+}
+
+.dependency-list {
+    list-style: none;
+    padding: 0;
+}
+
+.dependency-list li {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #2c3e50;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 16px;
+    color: #7f8c8d;
+}
+
+.error {
+    background: #fef5f5;
+    border: 1px solid #c23934;
+    border-radius: 6px;
+    padding: 16px;
+    color: #c23934;
+    margin-bottom: 20px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.pagination-info {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 14px;
+    color: #7f8c8d;
+    text-align: center;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.pagination-btn {
+    padding: 8px 16px;
+    border: 1px solid #d8dde6;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #2c3e50;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #f8f9fa;
+    border-color: #a8d5e2;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-numbers {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.page-numbers button {
+    padding: 8px 12px;
+    border: 1px solid #d8dde6;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    color: #2c3e50;
+    min-width: 40px;
+}
+
+.page-numbers button:hover {
+    background: #f8f9fa;
+    border-color: #a8d5e2;
+}
+
+.page-numbers button.true {
+    background: #a8d5e2;
+    color: white;
+    border-color: #a8d5e2;
+}
+
+.pagination-ellipsis {
+    padding: 8px 4px;
+    color: #7f8c8d;
+    font-size: 13px;
+}

@@ -1,0 +1,30 @@
+# Salesforce
+.sfdx/
+.sf/
+.localdevserver/
+deploy-options.json
+.husky/
+config/
+coverage/
+.nyc_output/
+node_modules/
+test-results/
+*.log
+
+# LWC Jest
+**/__tests__/**
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.dup

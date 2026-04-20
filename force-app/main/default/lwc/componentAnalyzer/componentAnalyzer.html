@@ -1,0 +1,265 @@
+<template>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">Component Analyzer</h1>
+            <button class="export-btn" onclick={exportToCSV} disabled={isLoading}>
+                Export to CSV
+            </button>
+        </div>
+
+        <!-- Error Message -->
+        <template if:true={error}>
+            <div class="error">{error}</div>
+        </template>
+
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="loading">Loading components...</div>
+        </template>
+
+        <!-- Statistics Cards - Now Clickable! -->
+        <template if:false={isLoading}>
+            <div class="stats-grid">
+                <!-- OmniScripts Card -->
+                <div class={omniscriptCardClass} 
+                     data-type="omniscripts" 
+                     onclick={handleStatCardClick}
+                     title="Click to filter OmniScripts">
+                    <div class="stat-number">{omniscriptsCount}</div>
+                    <div class="stat-label">OmniScripts</div>
+                </div>
+
+                <!-- DataRaptors Card -->
+                <div class={dataraptorsCardClass}
+                     data-type="dataraptors"
+                     onclick={handleStatCardClick}
+                     title="Click to filter DataRaptors">
+                    <div class="stat-number">{dataraptorsCount}</div>
+                    <div class="stat-label">DataRaptors</div>
+                </div>
+
+                <!-- Integration Procedures Card -->
+                <div class={integrationCardClass}
+                     data-type="integrationProcedures"
+                     onclick={handleStatCardClick}
+                     title="Click to filter Integration Procedures">
+                    <div class="stat-number">{integrationProceduresCount}</div>
+                    <div class="stat-label">Integration Procedures</div>
+                </div>
+
+                <!-- FlexCards Card -->
+                <div class={flexcardsCardClass}
+                     data-type="flexcards"
+                     onclick={handleStatCardClick}
+                     title="Click to filter FlexCards">
+                    <div class="stat-number">{flexcardsCount}</div>
+                    <div class="stat-label">FlexCards</div>
+                </div>
+
+                <!-- LWC Card -->
+                <div class={lwcCardClass}
+                     data-type="lwc"
+                     onclick={handleStatCardClick}
+                     title="Click to filter Lightning Web Components">
+                    <div class="stat-number">{lwcCount}</div>
+                    <div class="stat-label">LWCs</div>
+                </div>
+
+                <!-- Flows Card -->
+                <div class={flowsCardClass}
+                     data-type="flows"
+                     onclick={handleStatCardClick}
+                     title="Click to filter Flows">
+                    <div class="stat-number">{flowsCount}</div>
+                    <div class="stat-label">Flows</div>
+                </div>
+
+                <!-- Experience Sites Card -->
+                <div class={networksCardClass}
+                     data-type="networks"
+                     onclick={handleStatCardClick}
+                     title="Click to filter Experience Sites">
+                    <div class="stat-number">{networksCount}</div>
+                    <div class="stat-label">Experience Sites</div>
+                </div>
+            </div>
+
+            <!-- Search and Filter Section -->
+            <div class="search-section">
+                <div class="search-row">
+                    <input 
+                        type="text" 
+                        class="search-bar" 
+                        placeholder="Search components by name, type, or description..."
+                        value={searchTerm}
+                        oninput={handleSearch}
+                    />
+                    
+                    <div class="items-per-page">
+                        <span class="per-page-label">Show:</span>
+                        <template for:each={itemsPerPageOptions} for:item="option">
+                            <button 
+                                key={option.value}
+                                class={option.class}
+                                data-value={option.value}
+                                onclick={handleItemsPerPageChange}>
+                                {option.label}
+                            </button>
+                        </template>
+                        <span class="per-page-label">per page</span>
+                    </div>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class={allFilterClass} data-value="all" onclick={handleFilterChange}>
+                        All Components
+                    </button>
+                    <button class={omniscriptsFilterClass} data-value="omniscripts" onclick={handleFilterChange}>
+                        OmniScripts
+                    </button>
+                    <button class={dataraptorsFilterClass} data-value="dataraptors" onclick={handleFilterChange}>
+                        DataRaptors
+                    </button>
+                    <button class={integrationFilterClass} data-value="integrationProcedures" onclick={handleFilterChange}>
+                        Integration Procedures
+                    </button>
+                    <button class={flexcardsFilterClass} data-value="flexcards" onclick={handleFilterChange}>
+                        FlexCards
+                    </button>
+                    <button class={lwcFilterClass} data-value="lwc" onclick={handleFilterChange}>
+                        LWCs
+                    </button>
+                    <button class={flowsFilterClass} data-value="flows" onclick={handleFilterChange}>
+                        Flows
+                    </button>
+                    <button class={networksFilterClass} data-value="networks" onclick={handleFilterChange}>
+                        Experience Sites
+                    </button>
+                </div>
+
+                <!-- Pagination Info -->
+                <div class="pagination-info">
+                    {showingRangeText}
+                </div>
+            </div>
+
+            <!-- Components List -->
+            <div class="components-section">
+                <template if:true={paginatedComponents}>
+                    <template if:true={paginatedComponents.length}>
+                        <div class="component-list">
+                            <template for:each={paginatedComponents} for:item="component">
+                                <div key={component.id} 
+                                     class="component-item"
+                                     data-id={component.id}
+                                     data-type={component.componentType}
+                                     onclick={handleComponentClick}>
+                                    <div class="component-header">
+                                        <div class="component-name">{component.name}</div>
+                                        <span class={component.typeClass}>{component.componentType}</span>
+                                    </div>
+                                    <div class="component-description">{component.description}</div>
+                                    <div class="component-meta">
+                                        <span>Status: {component.status}</span>
+                                        <template if:true={component.lastModified}>
+                                            <span>Modified: {component.lastModified}</span>
+                                        </template>
+                                        <template if:true={component.lastModifiedBy}>
+                                            <span>By: {component.lastModifiedBy}</span>
+                                        </template>
+                                    </div>
+
+                                    <!-- Component Details (shown when selected) -->
+                                    <template if:true={component.isSelected}>
+                                        <div class="component-details">
+                                            <div class="details-section">
+                                                <h3>Component Information</h3>
+                                                <p><strong>ID:</strong> {component.id}</p>
+                                                <template if:true={component.type}>
+                                                    <p><strong>Type:</strong> {component.type}</p>
+                                                </template>
+                                                <template if:true={component.subType}>
+                                                    <p><strong>SubType:</strong> {component.subType}</p>
+                                                </template>
+                                                <template if:true={component.language}>
+                                                    <p><strong>Language:</strong> {component.language}</p>
+                                                </template>
+                                            </div>
+
+                                            <template if:true={dependencies}>
+                                                <div class="details-section">
+                                                    <h3>Dependencies</h3>
+                                                    
+                                                    <template if:true={dependencies.uses.length}>
+                                                        <p><strong>Uses:</strong></p>
+                                                        <ul class="dependency-list">
+                                                            <template for:each={dependencies.uses} for:item="dep">
+                                                                <li key={dep}>{dep}</li>
+                                                            </template>
+                                                        </ul>
+                                                    </template>
+
+                                                    <template if:true={dependencies.usedBy.length}>
+                                                        <p><strong>Used By:</strong></p>
+                                                        <ul class="dependency-list">
+                                                            <template for:each={dependencies.usedBy} for:item="dep">
+                                                                <li key={dep}>{dep}</li>
+                                                            </template>
+                                                        </ul>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <!-- Pagination Controls -->
+                        <template if:true={totalPages}>
+                            <div class="pagination">
+                                <button 
+                                    class="pagination-btn"
+                                    onclick={handlePreviousPage}
+                                    disabled={previousDisabled}>
+                                    ← Previous
+                                </button>
+
+                                <div class="page-numbers">
+                                    <template for:each={pageNumbers} for:item="page">
+                                        <template if:true={page.isEllipsis}>
+                                            <span key={page} class="pagination-ellipsis">...</span>
+                                        </template>
+                                        <template if:false={page.isEllipsis}>
+                                            <button 
+                                                key={page.number}
+                                                class={page.isCurrent}
+                                                data-page={page.number}
+                                                onclick={handlePageClick}>
+                                                {page.number}
+                                            </button>
+                                        </template>
+                                    </template>
+                                </div>
+
+                                <button 
+                                    class="pagination-btn"
+                                    onclick={handleNextPage}
+                                    disabled={nextDisabled}>
+                                    Next →
+                                </button>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={paginatedComponents.length}>
+                        <div class="no-results">
+                            No components found matching your criteria.
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>
